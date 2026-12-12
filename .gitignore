@@ -1,0 +1,31 @@
+# Build output
+build/
+*.o
+*.elf
+*.map
+__pycache__/
+*.pyc
+
+# Generated recompiled game code (never commit: it is derived from the game)
+gen/
+recomp_out/
+
+# Your own game data (never commit)
+game/
+data/
+*.xbe
+*.iso
+*.xiso
+*.rcf
+*.p3d
+*.bik
+*.xmv
+
+# Fetched tools and SDKs
+.tools/
+.venv/
+third_party/
+
+# Reports written by the probe
+report.json
+report.txt
