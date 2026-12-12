@@ -1,0 +1,25 @@
+# Cross-build for a jailbroken PS5 with ps5-payload-dev/sdk.
+# Run from the top level: make ps5
+PS5_HOST ?= ps5
+PS5_PORT ?= 9021
+
+include $(PS5_PAYLOAD_SDK)/toolchain/prospero.mk
+
+ELF := build/rr_boot.elf
+SRC := src/rr_xbe.c src/rr_scan.c src/rr_report.c src/main.c
+HDR := include/rr_xbe.h include/rr_scan.h include/rr_report.h
+CFLAGS := -O2 -g -std=c11 -Wall -Wextra -Werror
+
+all: $(ELF)
+
+$(ELF): $(SRC) $(HDR)
+	@mkdir -p build
+	$(CC) $(CFLAGS) -DRR_PS5=1 -Iinclude -o $@ $(SRC)
+
+clean:
+	rm -f $(ELF)
+
+deploy: $(ELF)
+	$(PS5_DEPLOY) -h $(PS5_HOST) -p $(PS5_PORT) $(ELF)
+
+.PHONY: all clean deploy
